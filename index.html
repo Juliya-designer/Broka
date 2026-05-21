@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Broká INOX Workshop — Преміальні кухні з нержавіючої сталі</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --cream:#f4efe8;--warm-white:#f9f6f1;
+      --obsidian:#13171a;--obsidian2:#1c2226;
+      --steel-dark:#3d5159;
+      --gold:#a8874a;--gold-light:#c9a462;
+      --text:#1a2024;--text-muted:#697e87;
+      --border:rgba(120,145,155,.15);--border-dark:rgba(255,255,255,.08);
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Outfit',sans-serif;background:var(--warm-white);color:var(--text);overflow-x:hidden}
+    body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.025;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size:180px}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;width:100%;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:20px 64px;background:transparent;transition:background .45s,padding .4s,box-shadow .4s}
+    nav.scrolled{background:rgba(19,23,26,.93);backdrop-filter:blur(20px);padding:14px 64px;box-shadow:0 1px 0 rgba(255,255,255,.04)}
+    .nav-logo{display:flex;align-items:center;text-decoration:none}
+    .nav-logo img{height:52px;width:52px;object-fit:contain;border-radius:50%;transition:height .4s}
+    nav.scrolled .nav-logo img{height:42px;width:42px}
+    .nav-links{display:flex;gap:38px;list-style:none}
+    .nav-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:300;transition:color .25s}
+    .nav-links a:hover{color:var(--gold-light)}
+    .nav-cta{border:1px solid rgba(168,135,74,.5)!important;color:var(--gold-light)!important;padding:8px 22px!important;letter-spacing:2px!important}
+    .nav-cta:hover{background:var(--gold)!important;color:#fff!important;border-color:var(--gold)!important}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+    .hamburger span{width:24px;height:1px;background:rgba(255,255,255,.8);transition:.3s}
+    .mobile-menu{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:var(--obsidian);z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:40px}
+    .mobile-menu.open{display:flex}
+    .mobile-menu a{color:rgba(255,255,255,.75);text-decoration:none;font-size:26px;letter-spacing:5px;font-family:'Playfair Display',serif}
+    .mobile-menu a:hover{color:var(--gold-light)}
+    .mobile-close{position:absolute;top:28px;right:36px;font-size:26px;color:rgba(255,255,255,.4);cursor:pointer;background:none;border:none}
+
+    /* HERO */
+    #hero{position:relative;height:100vh;min-height:720px;display:flex;align-items:center;justify-content:flex-start;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;z-index:0;background:url('img_hero.jpg') center/cover no-repeat;transform:scale(1.04);animation:heroZoom 12s ease-out forwards}
+    @keyframes heroZoom{to{transform:scale(1)}}
+    .hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,rgba(13,17,20,.92) 0%,rgba(13,17,20,.55) 55%,rgba(13,17,20,.15) 100%)}
+    .hero-line{position:absolute;top:0;right:32%;width:1px;height:100%;z-index:1;background:linear-gradient(to bottom,transparent 0%,rgba(168,135,74,.4) 25%,rgba(201,164,98,.3) 75%,transparent 100%);pointer-events:none}
+    .hero-watermark{position:absolute;right:60px;top:50%;transform:translateY(-50%);z-index:2;pointer-events:none;font-family:'Playfair Display',serif;font-size:clamp(70px,11vw,150px);font-weight:600;letter-spacing:14px;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.045);user-select:none;line-height:1;writing-mode:vertical-rl}
+    .hero-content{position:relative;z-index:3;padding:0 64px;max-width:660px;animation:heroIn 1s cubic-bezier(.16,1,.3,1) .2s both}
+    @keyframes heroIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+    .hero-tag{display:inline-flex;align-items:center;gap:14px;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-light);margin-bottom:28px;font-weight:300}
+    .hero-tag::before{content:'';width:30px;height:1px;background:var(--gold)}
+    .hero-h1{font-family:'Playfair Display',serif;font-size:clamp(44px,6.5vw,86px);font-weight:400;line-height:1.06;color:#fff;margin-bottom:26px;letter-spacing:-.5px}
+    .hero-h1 em{font-style:italic;color:var(--gold-light);font-weight:400}
+    .hero-sub{font-size:15px;font-weight:300;color:rgba(255,255,255,.55);line-height:1.85;max-width:420px;margin-bottom:46px;letter-spacing:.15px}
+    .btn-primary{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:#fff;padding:15px 38px;font-size:11px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;font-weight:400;transition:background .3s,transform .25s;font-family:'Outfit',sans-serif}
+    .btn-primary:hover{background:var(--gold-light);transform:translateY(-2px)}
+    .btn-secondary{display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.75);padding:15px 34px;font-size:11px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;font-weight:300;transition:border-color .25s,color .25s;font-family:'Outfit',sans-serif}
+    .btn-secondary:hover{border-color:var(--gold-light);color:var(--gold-light)}
+    .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+    .hero-bottom-bar{position:absolute;bottom:0;left:0;right:0;z-index:3;display:flex;align-items:stretch;border-top:1px solid rgba(255,255,255,.06)}
+    .hbb-item{flex:1;padding:20px 32px;border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:4px}
+    .hbb-item:last-child{border-right:none}
+    .hbb-num{font-family:'Playfair Display',serif;font-size:24px;font-weight:400;color:var(--gold-light);line-height:1}
+    .hbb-num sup{font-size:.55em}
+    .hbb-label{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.3);font-weight:300}
+
+    /* SECTION */
+    section{padding:120px 64px;position:relative}
+    .section-tag{display:inline-flex;align-items:center;gap:14px;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:400;margin-bottom:18px}
+    .section-tag::before{content:'';width:26px;height:1px;background:var(--gold)}
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,50px);font-weight:400;line-height:1.14;color:var(--obsidian);margin-bottom:22px;letter-spacing:-.3px}
+    .section-title em{font-style:italic;color:var(--steel-dark)}
+    .section-lead{font-size:15px;font-weight:300;color:var(--text-muted);line-height:1.9;max-width:540px;letter-spacing:.1px}
+    .divider{width:40px;height:1px;background:var(--gold);margin:26px 0}
+
+    /* BG VARIANTS */
+    .bg-dots{background-color:var(--warm-white);background-image:radial-gradient(rgba(90,110,120,.055) 1px,transparent 1px);background-size:28px 28px}
+    .bg-cream{background-color:var(--cream)}
+    .bg-dark{background:var(--obsidian);background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.012) 0,rgba(255,255,255,.012) 1px,transparent 1px,transparent 8px)}
+    .bg-dark2{background:var(--obsidian2);background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.013) 0,rgba(255,255,255,.013) 1px,transparent 1px,transparent 8px)}
+    .bg-dark .section-title,.bg-dark2 .section-title{color:#fff}
+    .bg-dark .section-title em,.bg-dark2 .section-title em{color:var(--gold-light)}
+    .bg-dark .section-lead,.bg-dark2 .section-lead{color:rgba(255,255,255,.42)}
+    .bg-dark .divider,.bg-dark2 .divider{background:var(--gold)}
+
+    /* CONCEPT */
+    .concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:68px}
+    .concept-text{padding-right:80px}
+    .concept-feature{border-top:1px solid var(--border-dark);padding:28px 0;display:flex;gap:24px;align-items:flex-start}
+    .concept-feature:last-child{border-bottom:1px solid var(--border-dark)}
+    .feature-num{font-family:'Playfair Display',serif;font-size:13px;color:var(--gold);letter-spacing:2px;min-width:28px;padding-top:3px;font-style:italic}
+    .feature-title{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#fff;margin-bottom:8px;font-weight:400}
+    .feature-text{font-size:14px;font-weight:300;color:rgba(255,255,255,.42);line-height:1.8}
+
+    /* GALLERY */
+    #gallery{padding:0}
+    .gallery-header{padding:110px 64px 58px}
+    .gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+    .g-item{overflow:hidden;position:relative;cursor:pointer}
+    .g-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+    .g-item:hover img{transform:scale(1.05)}
+    .g-item-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,17,20,.72) 0%,transparent 55%);opacity:0;transition:opacity .4s}
+    .g-item:hover .g-item-overlay{opacity:1}
+    .g-label{position:absolute;bottom:22px;left:22px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.88);font-weight:300;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+    .g-item:hover .g-label{opacity:1;transform:none}
+    .g1{grid-column:1/7;grid-row:1;height:540px}
+    .g2{grid-column:7/10;grid-row:1;height:540px}
+    .g3{grid-column:10/13;grid-row:1;height:540px}
+    .g4{grid-column:1/5;grid-row:2;height:400px}
+    .g5{grid-column:5/9;grid-row:2;height:400px}
+    .g6{grid-column:9/13;grid-row:2;height:400px}
+
+    /* STATS */
+    .stats-inner{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+    .stats-left{position:relative}
+    .stats-left::before{content:'"';position:absolute;top:-60px;left:-20px;font-family:'Playfair Display',serif;font-size:200px;font-weight:400;color:rgba(168,135,74,.07);line-height:1;pointer-events:none;z-index:0}
+    .stats-left>*{position:relative;z-index:1}
+    .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
+    .stat-item{padding:44px 38px;background:var(--warm-white);text-align:center;position:relative;overflow:hidden;transition:background .3s}
+    .stat-item::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--gold);transition:width .5s cubic-bezier(.16,1,.3,1)}
+    .stat-item:hover::after{width:100%}
+    .stat-num{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,58px);font-weight:400;color:var(--obsidian);line-height:1;display:block;margin-bottom:10px}
+    .stat-num sup{color:var(--gold);font-size:.5em;vertical-align:super}
+    .stat-label{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--text-muted);font-weight:400}
+
+    /* PROCESS */
+    .process-steps{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);margin-top:64px}
+    .process-step{padding:52px 36px;border-right:1px solid var(--border);position:relative;overflow:hidden;transition:background .35s}
+    .process-step:last-child{border-right:none}
+    .process-step::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--gold);transition:width .55s cubic-bezier(.16,1,.3,1)}
+    .process-step:hover::after{width:100%}
+    .process-step:hover{background:#fff}
+    .step-num{font-family:'Playfair Display',serif;font-style:italic;font-size:54px;font-weight:400;color:rgba(168,135,74,.13);line-height:1;margin-bottom:26px;display:block}
+    .step-title{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--obsidian);margin-bottom:14px;font-weight:500}
+    .step-text{font-size:14px;font-weight:300;color:var(--text-muted);line-height:1.8}
+
+    /* PRODUCTION */
+    .prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+    .prod-images{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:300px 260px;gap:4px}
+    .prod-img{overflow:hidden}
+    .prod-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+    .prod-img:hover img{transform:scale(1.06)}
+    .prod-img.large{grid-column:1/3}
+    .prod-text{padding-left:16px}
+    .prod-list{list-style:none;margin-top:34px;display:flex;flex-direction:column;gap:0}
+    .prod-list li{display:flex;align-items:flex-start;gap:18px;font-size:14px;font-weight:300;color:rgba(255,255,255,.55);line-height:1.7;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+    .prod-list li:last-child{border-bottom:none}
+    .prod-list li::before{content:'';min-width:5px;min-height:5px;background:var(--gold);border-radius:50%;margin-top:9px;flex-shrink:0}
+
+    /* ABOUT US (was team) */
+    #about{padding:120px 64px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:64px}
+    .about-photo{position:relative;overflow:hidden;aspect-ratio:4/5}
+    .about-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+    .about-photo:hover img{transform:scale(1.04)}
+    /* Gold corner frame on photo */
+    .about-photo::before{content:'';position:absolute;top:20px;left:20px;width:60px;height:60px;border-top:1px solid var(--gold);border-left:1px solid var(--gold);z-index:1;opacity:.7}
+    .about-photo::after{content:'';position:absolute;bottom:20px;right:20px;width:60px;height:60px;border-bottom:1px solid var(--gold);border-right:1px solid var(--gold);z-index:1;opacity:.7}
+    .about-text{}
+    .about-body{font-size:15px;font-weight:300;color:var(--text-muted);line-height:1.95;margin-bottom:36px}
+    .btn-catalog{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--gold);color:var(--gold);padding:14px 32px;font-size:11px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;font-weight:400;transition:background .3s,color .3s;font-family:'Outfit',sans-serif;cursor:pointer;background:none}
+    .btn-catalog:hover{background:var(--gold);color:#fff}
+    /* Values row under text */
+    .about-values{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:48px}
+    .about-val{padding:28px 24px;background:var(--cream);text-align:center}
+    .about-val-num{font-family:'Playfair Display',serif;font-size:30px;font-weight:400;color:var(--obsidian);display:block;margin-bottom:6px}
+    .about-val-num sup{color:var(--gold);font-size:.55em;vertical-align:super}
+    .about-val-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);font-weight:400}
+
+    /* REVIEWS */
+    .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:62px;background:var(--border)}
+    .review-card{background:var(--warm-white);padding:48px 40px;position:relative}
+    .review-card::before{content:'"';position:absolute;top:28px;right:32px;font-family:'Playfair Display',serif;font-size:70px;font-weight:400;font-style:italic;color:rgba(168,135,74,.1);line-height:1}
+    .review-stars{display:flex;gap:4px;margin-bottom:24px}
+    .review-stars span{width:10px;height:10px;background:var(--gold);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+    .review-text{font-size:15px;font-weight:300;color:var(--text-muted);line-height:1.9;font-style:italic;margin-bottom:32px}
+    .review-author{font-family:'Playfair Display',serif;font-size:16px;font-weight:400;color:var(--obsidian)}
+    .review-location{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-top:5px}
+
+    /* GUARANTEES */
+    .guarantees-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);margin-top:62px}
+    .guarantee-item{padding:48px 38px;background:var(--cream);display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;transition:background .3s}
+    .guarantee-item:hover{background:#fff}
+    .guarantee-item::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--gold);transition:width .5s cubic-bezier(.16,1,.3,1)}
+    .guarantee-item:hover::after{width:100%}
+    .g-icon{width:34px;height:34px}
+    .guarantee-title{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--obsidian);font-weight:500}
+    .guarantee-text{font-size:14px;font-weight:300;color:var(--text-muted);line-height:1.8}
+
+    /* CALCULATOR */
+    .calc-wrap{margin-top:62px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+    .calc-form{display:flex;flex-direction:column;gap:20px}
+    .calc-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .calc-field{display:flex;flex-direction:column;gap:8px}
+    .calc-field label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.32);font-weight:400}
+    .calc-field input,.calc-field select{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#fff;padding:13px 16px;font-size:14px;font-family:'Outfit',sans-serif;font-weight:300;outline:none;transition:border-color .25s;appearance:none}
+    .calc-field input:focus,.calc-field select:focus{border-color:var(--gold);background:rgba(255,255,255,.06)}
+    .calc-field select option{background:var(--obsidian);color:#fff}
+    .calc-full{grid-column:1/-1}
+    .calc-btn{background:var(--gold);color:#fff;border:none;padding:16px;font-family:'Outfit',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-weight:400;transition:background .3s;width:100%}
+    .calc-btn:hover{background:var(--gold-light)}
+    .calc-result{background:rgba(168,135,74,.07);border:1px solid rgba(168,135,74,.2);padding:52px 44px;display:flex;flex-direction:column;gap:28px;position:relative;overflow:hidden}
+    .calc-result::before{content:'';position:absolute;top:0;right:0;width:70px;height:70px;border-top:1px solid rgba(168,135,74,.35);border-right:1px solid rgba(168,135,74,.35)}
+    .calc-result::after{content:'';position:absolute;bottom:0;left:0;width:40px;height:40px;border-bottom:1px solid rgba(168,135,74,.2);border-left:1px solid rgba(168,135,74,.2)}
+    .result-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.32)}
+    .result-price{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,52px);font-weight:400;color:#fff;line-height:1}
+    .result-price span{color:var(--gold-light)}
+    .result-note{font-size:13px;font-weight:300;color:rgba(255,255,255,.32);line-height:1.8}
+    .result-divider{width:100%;height:1px;background:rgba(255,255,255,.07)}
+    .result-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:8px}
+    .result-list li{color:rgba(255,255,255,.48);font-size:13px;font-weight:300;display:flex;gap:12px;align-items:center}
+    .result-list li::before{content:'';width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0}
+
+    /* CTA FINAL */
+    #cta-final{position:relative;padding:160px 64px;background:url('img_hero.jpg') center/cover no-repeat;text-align:center;overflow:hidden}
+    #cta-final::before{content:'';position:absolute;inset:0;background:rgba(13,17,20,.8)}
+    .cta-rings{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;z-index:1;pointer-events:none}
+    .cta-rings span{position:absolute;border-radius:50%;border:1px solid rgba(168,135,74,.1);top:50%;left:50%;transform:translate(-50%,-50%)}
+    .cta-rings span:nth-child(1){width:300px;height:300px;border-color:rgba(168,135,74,.15)}
+    .cta-rings span:nth-child(2){width:500px;height:500px}
+    .cta-rings span:nth-child(3){width:700px;height:700px;border-color:rgba(168,135,74,.06)}
+    .cta-final-content{position:relative;z-index:2;max-width:660px;margin:0 auto}
+    #cta-final .section-title{color:#fff;font-size:clamp(32px,5vw,62px);margin-bottom:20px}
+    #cta-final .section-lead{color:rgba(255,255,255,.48);margin:0 auto 46px;text-align:center;max-width:440px;font-size:15px}
+    .cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .btn-outline-gold{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(168,135,74,.55);color:var(--gold-light);padding:15px 34px;font-size:11px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;font-weight:300;transition:background .3s,color .3s;font-family:'Outfit',sans-serif}
+    .btn-outline-gold:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+
+    /* FOOTER */
+    footer{padding:80px 64px 44px;border-top:1px solid rgba(255,255,255,.05)}
+    .footer-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:64px;margin-bottom:60px}
+    .footer-brand{display:flex;flex-direction:column;gap:16px}
+    .footer-logo-img{width:60px;height:60px;object-fit:contain;border-radius:50%}
+    .footer-tagline{font-size:13px;font-weight:300;color:rgba(255,255,255,.28);line-height:1.8;max-width:230px}
+    .footer-col h4{font-size:9px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);margin-bottom:22px;font-weight:400}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:13px}
+    .footer-col ul li a{color:rgba(255,255,255,.32);text-decoration:none;font-size:13px;font-weight:300;transition:color .2s}
+    .footer-col ul li a:hover{color:var(--gold-light)}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.05);padding-top:26px;display:flex;justify-content:space-between;align-items:center}
+    .footer-copy,.footer-made{font-size:11px;color:rgba(255,255,255,.17);font-weight:300}
+
+    /* MODAL */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:300;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+    .modal-overlay.open{display:flex}
+    .modal{background:var(--warm-white);padding:64px 56px;max-width:520px;width:92%;position:relative}
+    .modal::before{content:'';position:absolute;top:0;right:0;width:56px;height:56px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);opacity:.5}
+    .modal-close{position:absolute;top:20px;right:24px;font-size:20px;cursor:pointer;background:none;border:none;color:var(--text-muted)}
+    .modal h3{font-family:'Playfair Display',serif;font-size:28px;font-weight:400;margin-bottom:8px}
+    .modal p{font-size:14px;color:var(--text-muted);margin-bottom:30px;font-weight:300;line-height:1.7}
+    .modal-form{display:flex;flex-direction:column;gap:13px}
+    .modal-field input,.modal-field textarea{width:100%;background:#fff;border:1px solid var(--border);padding:13px 16px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:300;color:var(--text);outline:none;transition:border-color .25s}
+    .modal-field textarea{height:88px;resize:vertical}
+    .modal-field input:focus,.modal-field textarea:focus{border-color:var(--gold)}
+    .modal-submit{background:var(--gold);color:#fff;border:none;padding:14px;font-family:'Outfit',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:background .3s}
+    .modal-submit:hover{background:var(--gold-light)}
+    .modal-privacy{font-size:11px;color:var(--text-muted);line-height:1.6}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+    .reveal.visible{opacity:1;transform:none}
+    .reveal-delay-1{transition-delay:.1s}
+    .reveal-delay-2{transition-delay:.2s}
+    .reveal-delay-3{transition-delay:.3s}
+    .reveal-delay-4{transition-delay:.4s}
+
+    /* RESPONSIVE */
+    @media(max-width:1100px){
+      section{padding:90px 36px}
+      #about{padding:90px 36px}
+      nav{padding:18px 36px}
+      nav.scrolled{padding:14px 36px}
+      .hero-content{padding:0 36px}
+      .gallery-header{padding:90px 36px 52px}
+      .concept-grid{grid-template-columns:1fr;gap:56px}
+      .concept-text{padding-right:0}
+      .process-steps{grid-template-columns:repeat(2,1fr)}
+      .process-step:nth-child(2){border-right:none}
+      .process-step:nth-child(3){border-top:1px solid var(--border)}
+      .stats-inner{grid-template-columns:1fr;gap:56px}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:40px}
+      .hero-watermark{display:none}
+      .hbb-item{padding:18px 18px}
+      .about-grid{grid-template-columns:1fr;gap:48px}
+      .about-photo{aspect-ratio:16/9;max-height:420px}
+    }
+    @media(max-width:900px){
+      .nav-links{display:none}
+      .hamburger{display:flex}
+      .reviews-grid{grid-template-columns:1fr}
+      .calc-wrap{grid-template-columns:1fr}
+      .prod-grid{grid-template-columns:1fr}
+      .prod-text{padding-left:0}
+      .guarantees-grid{grid-template-columns:1fr}
+      .g1{grid-column:1/13;height:340px}
+      .g2{grid-column:1/7;height:260px}
+      .g3{grid-column:7/13;height:260px}
+      .g4{grid-column:1/13;height:280px}
+      .g5{grid-column:1/7;height:240px}
+      .g6{grid-column:7/13;height:240px}
+      .hero-bottom-bar{display:none}
+      .about-values{grid-template-columns:1fr 1fr 1fr}
+    }
+    @media(max-width:640px){
+      section{padding:70px 20px}
+      #about{padding:70px 20px}
+      nav{padding:16px 20px}
+      nav.scrolled{padding:12px 20px}
+      .hero-content{padding:0 20px}
+      #cta-final{padding:110px 20px}
+      .gallery-header{padding:70px 20px 44px}
+      .process-steps{grid-template-columns:1fr}
+      .process-step{border-right:none!important;border-top:1px solid var(--border)}
+      .process-step:first-child{border-top:none}
+      .calc-row{grid-template-columns:1fr}
+      .stats-grid{grid-template-columns:1fr 1fr}
+      .footer-grid{grid-template-columns:1fr;gap:32px}
+      .footer-bottom{flex-direction:column;gap:10px;text-align:center}
+      .modal{padding:40px 22px}
+      .g1,.g2,.g3,.g4,.g5,.g6{grid-column:1/13!important;height:230px!important}
+      footer{padding:56px 20px 36px}
+      .stats-left::before{font-size:120px;top:-30px}
+      .cta-rings{width:360px;height:360px}
+      .about-values{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="closeMobile()">✕</button>
+  <a href="#concept" onclick="closeMobile()">Про нас</a>
+  <a href="#gallery" onclick="closeMobile()">Проєкти</a>
+  <a href="#process" onclick="closeMobile()">Як ми працюємо</a>
+  <a href="#calculator" onclick="closeMobile()">Розрахунок</a>
+  <a href="#reviews" onclick="closeMobile()">Відгуки</a>
+  <a href="#cta-final" onclick="closeMobile()">Контакти</a>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <img src="logo_broka.jpg" alt="Broká INOX Workshop" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="#concept">Про нас</a></li>
+    <li><a href="#gallery">Проєкти</a></li>
+    <li><a href="#process">Як ми працюємо</a></li>
+    <li><a href="#calculator">Розрахунок</a></li>
+    <li><a href="#reviews">Відгуки</a></li>
+    <li><a href="#cta-final" class="nav-cta">Зв'язатися</a></li>
+  </ul>
+  <div class="hamburger" onclick="openMobile()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-watermark">BROKÁ</div>
+  <div class="hero-content">
+    <span class="hero-tag">Преміальні кухні з нержавіючої сталі</span>
+    <h1 class="hero-h1">Кухня,<br>що живе <em>вічно</em></h1>
+    <p class="hero-sub">Проєктуємо та виготовляємо кухні зі сталі для дому, тераси та зони барбекю. Без компромісів у матеріалах і дизайні.</p>
+    <div class="hero-btns">
+      <a href="#calculator" class="btn-primary">Розрахувати вартість</a>
+      <a href="#gallery" class="btn-secondary">Дивитись проєкти</a>
+    </div>
+  </div>
+  <div class="hero-bottom-bar">
+    <div class="hbb-item"><span class="hbb-num">10<sup>+</sup></span><span class="hbb-label">Років досвіду</span></div>
+    <div class="hbb-item"><span class="hbb-num">180<sup>+</sup></span><span class="hbb-label">Реалізованих проєктів</span></div>
+    <div class="hbb-item"><span class="hbb-num">15<sup>+</sup></span><span class="hbb-label">Міст України</span></div>
+    <div class="hbb-item"><span class="hbb-num">30<sup>+</sup></span><span class="hbb-label">Майстрів у команді</span></div>
+  </div>
+</section>
+
+<!-- CONCEPT -->
+<section id="concept" class="bg-dark">
+  <span class="section-tag reveal">Що таке Broká</span>
+  <div class="concept-grid">
+    <div class="concept-text">
+      <h2 class="section-title reveal">Не просто кухня —<br><em>архітектура</em> смаку</h2>
+      <div class="divider reveal"></div>
+      <p class="section-lead reveal">Ми створюємо кухонні простори, в яких хочеться готувати. Нержавіюча сталь медичного класу, ручна збірка, індивідуальний дизайн для кожного клієнта.</p>
+    </div>
+    <div class="concept-features">
+      <div class="concept-feature reveal reveal-delay-1"><span class="feature-num">01</span><div><div class="feature-title">Дім і квартира</div><p class="feature-text">Кухні для будь-якого простору: від студії до дизайнерського особняка.</p></div></div>
+      <div class="concept-feature reveal reveal-delay-2"><span class="feature-num">02</span><div><div class="feature-title">Зона барбекю</div><p class="feature-text">Вулична кухня зі сталі 304 або 316 — витримує будь-яку погоду, зберігає бездоганний вигляд.</p></div></div>
+      <div class="concept-feature reveal reveal-delay-3"><span class="feature-num">03</span><div><div class="feature-title">Тераса і лаунж</div><p class="feature-text">Кухонні острови та стійки для відкритих терас — функція і преміальний естетизм.</p></div></div>
+      <div class="concept-feature reveal reveal-delay-4"><span class="feature-num">04</span><div><div class="feature-title">Меблі на замовлення</div><p class="feature-text">Столи, стільниці, шафи, барні стійки — будь-яка форма і розмір за вашим ескізом.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="bg-cream">
+  <div class="gallery-header">
+    <span class="section-tag reveal">Наші проєкти</span>
+    <h2 class="section-title reveal">Простори, які<br><em>надихають</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <!-- g1: IMG_6022 — Кухня з дерев'яними вставками -->
+    <div class="g-item g1 reveal">
+      <img src="img_hero.jpg" alt="Кухня з дерев'яними вставками" loading="lazy"/>
+      <div class="g-item-overlay"></div><span class="g-label">Кухня з дерев'яними вставками</span>
+    </div>
+    <!-- g2: IMG_6024 — Кухня з островом -->
+    <div class="g-item g2 reveal reveal-delay-1">
+      <img src="img_island.jpg" alt="Кухня з островом" loading="lazy"/>
+      <div class="g-item-overlay"></div><span class="g-label">Кухня з островом</span>
+    </div>
+    <!-- g3: IMG_6798_2 — Тераса -->
+    <div class="g-item g3 reveal reveal-delay-2">
+      <img src="img_terrace.jpg" alt="Тераса" loading="lazy"/>
+      <div class="g-item-overlay"></div><span class="g-label">Тераса</span>
+    </div>
+    <!-- g4: IMG_1156 — Зона барбекю -->
+    <div class="g-item g4 reveal">
+      <img src="img_bbq.jpg" alt="Зона барбекю" loading="lazy"/>
+      <div class="g-item-overlay"></div><span class="g-label">Зона барбекю</span>
+    </div>
+    <!-- g5: IMG_2145 — Кухня для дому -->
+    <div class="g-item g5 reveal reveal-delay-1">
+      <img src="img_home.jpg" alt="Кухня для дому" loading="lazy"/>
+      <div class="g-item-overlay"></div><span class="g-label">Кухня для дому</span>
+    </div>
+    <!-- g6: IMG_5966 — Кухні для виробництва -->
+    <div class="g-item g6 reveal reveal-delay-2">
+      <img src="img_production_kitchen.jpg" alt="Кухні для виробництва" loading="lazy"/>
+      <div class="g-item-overlay"></div><span class="g-label">Кухні для виробництва</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" class="bg-dots">
+  <div class="stats-inner">
+    <div class="stats-left">
+      <span class="section-tag reveal">Компанія в цифрах</span>
+      <h2 class="section-title reveal">Досвід, що<br><em>говорить</em> сам за себе</h2>
+      <div class="divider reveal"></div>
+      <p class="section-lead reveal">Понад десять років ми виготовляємо кухні, які стають серцем домашнього простору. Кожен проєкт — окрема історія.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-item reveal"><span class="stat-num">10<sup>+</sup></span><span class="stat-label">Років досвіду</span></div>
+      <div class="stat-item reveal reveal-delay-1"><span class="stat-num">180<sup>+</sup></span><span class="stat-label">Реалізованих проєктів</span></div>
+      <div class="stat-item reveal reveal-delay-2"><span class="stat-num">30<sup>+</sup></span><span class="stat-label">Майстрів у команді</span></div>
+      <div class="stat-item reveal reveal-delay-3"><span class="stat-num">15<sup>+</sup></span><span class="stat-label">Міст України</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="bg-cream">
+  <span class="section-tag reveal">Як ми працюємо</span>
+  <h2 class="section-title reveal">Від ідеї до <em>готової</em><br>кухні за 4 кроки</h2>
+  <div class="process-steps">
+    <div class="process-step reveal"><span class="step-num">01</span><div class="step-title">Консультація</div><p class="step-text">Зустрічаємося або спілкуємося онлайн. Обговорюємо ваш простір, стиль і бюджет.</p></div>
+    <div class="process-step reveal reveal-delay-1"><span class="step-num">02</span><div class="step-title">Дизайн-проєкт</div><p class="step-text">Наш дизайнер розробляє 3D-візуалізацію та технічне креслення. Узгоджуємо кожну деталь.</p></div>
+    <div class="process-step reveal reveal-delay-2"><span class="step-num">03</span><div class="step-title">Виробництво</div><p class="step-text">Виготовляємо у власному цеху. Нержавіюча сталь AISI 304 або 316, аргонне зварювання та ручне шліфування.</p></div>
+    <div class="process-step reveal reveal-delay-3"><span class="step-num">04</span><div class="step-title">Монтаж</div><p class="step-text">Наша бригада встановлює кухню у зазначений термін. Чисто, точно, без зайвого клопоту.</p></div>
+  </div>
+</section>
+
+<!-- PRODUCTION -->
+<section id="production" class="bg-dark">
+  <div class="prod-grid">
+    <div class="prod-images">
+      <!-- IMG_6023 large -->
+      <div class="prod-img large reveal">
+        <img src="img_prod1.jpg" alt="Майстер шліфує нержавіючу сталь" loading="lazy"/>
+      </div>
+      <!-- cemrecan — factory floor -->
+      <div class="prod-img reveal reveal-delay-1">
+        <img src="img_prod2.jpg" alt="Виробничий цех нержавіючої сталі" loading="lazy"/>
+      </div>
+      <!-- IMG_6026 -->
+      <div class="prod-img reveal reveal-delay-2">
+        <img src="img_prod3.jpg" alt="Обробка металу на виробництві" loading="lazy"/>
+      </div>
+    </div>
+    <div class="prod-text">
+      <span class="section-tag reveal">Виробництво</span>
+      <h2 class="section-title reveal">Власний цех —<br><em>повний</em> контроль якості</h2>
+      <div class="divider reveal"></div>
+      <p class="section-lead reveal">Все виготовляється у нашому цеху: від лазерного розкрою до ручного полірування. Жодних посередників.</p>
+      <ul class="prod-list">
+        <li class="reveal reveal-delay-1">Нержавіюча сталь AISI 304 і 316 — для внутрішніх та зовнішніх умов</li>
+        <li class="reveal reveal-delay-2">Аргонне зварювання з повним проваром швів</li>
+        <li class="reveal reveal-delay-3">Дзеркальна, матова і браш-поверхня на вибір</li>
+        <li class="reveal reveal-delay-4">CNC-точність та ручна обробка кожної деталі</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT US -->
+<section id="about" class="bg-dots">
+  <span class="section-tag reveal">Про нас</span>
+  <h2 class="section-title reveal">Українське виробництво<br><em>без компромісів</em></h2>
+  <div class="about-grid">
+    <div class="about-photo reveal">
+      <img src="img_home.jpg" alt="Broká INOX Workshop — команда" loading="lazy"/>
+    </div>
+    <div class="about-text reveal reveal-delay-1">
+      <p class="about-body">Компанія Broká — це українська компанія, яка робить меблі з нержавіючої сталі для дому, зони барбекю та виробництва. На ринку ми вже більше 10 років і за цей час набули досвіду і знаємо точно, які саме рішення підходять для нашого клієнта.<br><br>Для нас важлива якість. Якість у всьому: від вибору металу, до відвантаження нашому клієнту.</p>
+      <button class="btn-catalog" onclick="openModal()">Отримати каталог</button>
+      <div class="about-values">
+        <div class="about-val">
+          <span class="about-val-num">10<sup>+</sup></span>
+          <span class="about-val-label">Років на ринку</span>
+        </div>
+        <div class="about-val">
+          <span class="about-val-num">180<sup>+</sup></span>
+          <span class="about-val-label">Проєктів</span>
+        </div>
+        <div class="about-val">
+          <span class="about-val-num">15<sup>+</sup></span>
+          <span class="about-val-label">Міст України</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="bg-cream">
+  <span class="section-tag reveal">Відгуки клієнтів</span>
+  <h2 class="section-title reveal">Що кажуть ті,<br><em>хто вже</em> з нами</h2>
+  <div class="reviews-grid">
+    <div class="review-card reveal"><div class="review-stars"><span></span><span></span><span></span><span></span><span></span></div><p class="review-text">«Замовляли кухню для нового будинку. Термін витримали, якість перевершила всі очікування. Нержавіюча сталь виглядає бездоганно навіть після двох років щоденного використання.»</p><div class="review-author">Олена В.</div><div class="review-location">Київ · Приватний будинок</div></div>
+    <div class="review-card reveal reveal-delay-1"><div class="review-stars"><span></span><span></span><span></span><span></span><span></span></div><p class="review-text">«Зробили зону барбекю та кухонний острів на терасі. Матеріал не реагує ані на спеку, ані на дощ. Дизайнер запропонувала рішення, яке ми самі не могли придумати.»</p><div class="review-author">Ігор та Марина К.</div><div class="review-location">Буча · Котеджне містечко</div></div>
+    <div class="review-card reveal reveal-delay-2"><div class="review-stars"><span></span><span></span><span></span><span></span><span></span></div><p class="review-text">«Дуже задоволені процесом: все чітко, конкретно, без зайвих слів. Монтаж зайняв два дні, прибрали за собою. Рекомендуємо всім, хто хоче справді якісну кухню.»</p><div class="review-author">Андрій Г.</div><div class="review-location">Дніпро · Пентхаус</div></div>
+  </div>
+</section>
+
+<!-- GUARANTEES -->
+<section id="guarantees" class="bg-dots">
+  <span class="section-tag reveal">Наші гарантії</span>
+  <h2 class="section-title reveal">Купуєте <em>раз</em> —<br>на все життя</h2>
+  <div class="guarantees-grid">
+    <div class="guarantee-item reveal">
+      <svg class="g-icon" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="17" stroke="#a8874a" stroke-width="1"/><path d="M18 9v9l5.5 3.5" stroke="#a8874a" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <div class="guarantee-title">Гарантія 5 років</div>
+      <p class="guarantee-text">На всі конструктивні елементи та зварні шви. Безкоштовне усунення будь-яких дефектів виробництва.</p>
+    </div>
+    <div class="guarantee-item reveal reveal-delay-1">
+      <svg class="g-icon" viewBox="0 0 36 36" fill="none"><rect x="1.5" y="1.5" width="33" height="33" stroke="#a8874a" stroke-width="1"/><path d="M10 18h16M18 10v16" stroke="#a8874a" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <div class="guarantee-title">Точне виробництво</div>
+      <p class="guarantee-text">CNC-обробка з точністю до 0,1 мм. Ваша кухня ідеально відповідатиме затвердженому проєкту.</p>
+    </div>
+    <div class="guarantee-item reveal reveal-delay-2">
+      <svg class="g-icon" viewBox="0 0 36 36" fill="none"><path d="M18 3 L33 10 L33 20 Q33 30 18 34 Q3 30 3 20 L3 10 Z" stroke="#a8874a" stroke-width="1" fill="none"/><path d="M12 18l4 4 8-8" stroke="#a8874a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="guarantee-title">Матеріал преміум-класу</div>
+      <p class="guarantee-text">Тільки нержавіюча сталь AISI 304/316. Сертифікати якості надаються до кожного проєкту.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calculator" class="bg-dark2">
+  <span class="section-tag reveal">Калькулятор вартості</span>
+  <h2 class="section-title reveal">Розрахуйте вартість<br><em>вашої</em> кухні</h2>
+  <p class="section-lead reveal">Заповніть параметри — надішлемо детальну пропозицію протягом 24 годин.</p>
+  <div class="calc-wrap">
+    <form class="calc-form" onsubmit="calcSubmit(event)">
+      <div class="calc-row">
+        <div class="calc-field"><label>Тип об'єкта</label><select id="objType" onchange="calcPrice()"><option value="home">Кухня для дому / квартири</option><option value="bbq">Зона барбекю</option><option value="terrace">Тераса / лаунж</option><option value="full">Повний комплекс</option></select></div>
+        <div class="calc-field"><label>Тип поверхні</label><select id="surface" onchange="calcPrice()"><option value="matte">Матова (Brushed)</option><option value="mirror">Дзеркальна</option><option value="combo">Комбінована</option></select></div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-field"><label>Довжина кухні (м)</label><input type="number" id="length" value="3" min="1" max="20" step="0.5" oninput="calcPrice()"/></div>
+        <div class="calc-field"><label>Глибина стільниці</label><select id="depth" onchange="calcPrice()"><option value="60">60 см</option><option value="70">70 см</option><option value="90">90 см</option></select></div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-field"><label>Додатковий острів</label><select id="island" onchange="calcPrice()"><option value="no">Без острова</option><option value="small">Малий (100×80 см)</option><option value="large">Великий (150×100 см)</option></select></div>
+        <div class="calc-field"><label>Марка сталі</label><select id="grade" onchange="calcPrice()"><option value="304">AISI 304 — домашня</option><option value="316">AISI 316 — вулична</option></select></div>
+      </div>
+      <div class="calc-field calc-full"><label>Ваше ім'я</label><input type="text" id="userName" placeholder="Олексій"/></div>
+      <div class="calc-field calc-full"><label>Телефон або email</label><input type="text" id="userContact" placeholder="+380 __ ___ __ __"/></div>
+      <button type="submit" class="calc-btn">Отримати детальний розрахунок →</button>
+    </form>
+    <div class="calc-result reveal reveal-delay-1">
+      <div><div class="result-label">Попередня вартість</div><div class="result-price" id="resultPrice">від <span>87 400</span> ₴</div></div>
+      <div class="result-divider"></div>
+      <div><div class="result-label">Що входить у вартість</div>
+        <ul class="result-list">
+          <li>Стільниця нержавіюча сталь</li>
+          <li>Корпуси та фасади</li>
+          <li>Виїзний замір — безкоштовно</li>
+          <li>3D-дизайн проєкт</li>
+          <li>Монтаж та підключення</li>
+        </ul>
+      </div>
+      <div class="result-divider"></div>
+      <p class="result-note">Точна вартість розраховується після виїзного виміру та уточнення деталей. Ціна включає виробництво і монтаж.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <div class="cta-rings"><span></span><span></span><span></span></div>
+  <div class="cta-final-content">
+    <span class="section-tag" style="justify-content:center">Зробіть перший крок</span>
+    <h2 class="section-title">Готові обговорити<br><em>ваш</em> проєкт?</h2>
+    <p class="section-lead">Безкоштовна консультація, виїзний замір та 3D-дизайн — все до підписання договору.</p>
+    <div class="cta-btns">
+      <a href="tel:+380000000000" class="btn-primary">Зателефонувати</a>
+      <a href="#" onclick="openModal()" class="btn-outline-gold">Залишити заявку</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-dark">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="logo_broka.jpg" alt="Broká INOX Workshop" class="footer-logo-img"/>
+      <p class="footer-tagline">Преміальні кухні з нержавіючої сталі для дому, тераси та зони барбекю. Власне виробництво.</p>
+    </div>
+    <div class="footer-col"><h4>Напрямки</h4><ul><li><a href="#gallery">Кухні для дому</a></li><li><a href="#gallery">Зони барбекю</a></li><li><a href="#gallery">Тераси</a></li><li><a href="#production">Меблі на замовлення</a></li></ul></div>
+    <div class="footer-col"><h4>Компанія</h4><ul><li><a href="#concept">Про нас</a></li><li><a href="#process">Як ми працюємо</a></li><li><a href="#about">Команда</a></li><li><a href="#reviews">Відгуки</a></li></ul></div>
+    <div class="footer-col"><h4>Контакти</h4><ul><li><a href="tel:+380000000000">+38 (000) 000-00-00</a></li><li><a href="mailto:hello@broka.ua">hello@broka.ua</a></li><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span class="footer-copy">© 2025 Broká INOX Workshop. Всі права захищені.</span><span class="footer-made">Українське виробництво кухонь зі сталі</span></div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOut(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3>Залишити заявку</h3>
+    <p>Наш менеджер зв'яжеться з вами протягом 30 хвилин у робочий час.</p>
+    <div class="modal-form">
+      <div class="modal-field"><input type="text" placeholder="Ваше ім'я"/></div>
+      <div class="modal-field"><input type="tel" placeholder="Телефон"/></div>
+      <div class="modal-field"><textarea placeholder="Опишіть ваш проєкт (необов'язково)"></textarea></div>
+      <button class="modal-submit" onclick="modalSuccess()">Надіслати заявку</button>
+      <p class="modal-privacy">Натискаючи кнопку, ви погоджуєтесь з обробкою персональних даних.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const nav=document.getElementById('mainNav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
+  function openMobile(){document.getElementById('mobileMenu').classList.add('open')}
+  function closeMobile(){document.getElementById('mobileMenu').classList.remove('open')}
+  function openModal(){document.getElementById('modalOverlay').classList.add('open')}
+  function closeModal(){document.getElementById('modalOverlay').classList.remove('open')}
+  function closeModalOut(e){if(e.target===document.getElementById('modalOverlay'))closeModal()}
+  function modalSuccess(){
+    document.querySelector('.modal').innerHTML=`<div style="text-align:center;padding:40px 20px">
+      <svg width="52" height="52" viewBox="0 0 52 52" fill="none" style="margin-bottom:20px"><circle cx="26" cy="26" r="25" stroke="#a8874a" stroke-width="1"/><path d="M16 26l8 8 12-14" stroke="#a8874a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:400;margin-bottom:10px">Дякуємо!</h3>
+      <p style="color:#697e87;font-size:14px;font-weight:300;line-height:1.8">Ваша заявка прийнята.<br>Ми зв'яжемося з вами найближчим часом.</p>
+      <button onclick="closeModal()" style="margin-top:30px;background:#a8874a;color:#fff;border:none;padding:13px 36px;font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-family:'Outfit',sans-serif">Закрити</button>
+    </div>`
+  }
+  function calcPrice(){
+    const base={home:18000,bbq:22000,terrace:25000,full:35000};
+    const surfM={matte:1,mirror:1.3,combo:1.2};
+    const gradeM={'304':1,'316':1.25};
+    const depthM={60:1,70:1.12,90:1.3};
+    const islandA={no:0,small:28000,large:45000};
+    const obj=document.getElementById('objType').value;
+    const surf=document.getElementById('surface').value;
+    const len=parseFloat(document.getElementById('length').value)||3;
+    const dep=parseInt(document.getElementById('depth').value);
+    const isl=document.getElementById('island').value;
+    const grd=document.getElementById('grade').value;
+    let price=base[obj]*len*surfM[surf]*gradeM[grd]*depthM[dep]+islandA[isl];
+    price=Math.round(price/100)*100;
+    document.getElementById('resultPrice').innerHTML='від <span>'+price.toLocaleString('uk-UA')+'</span> ₴';
+  }
+  calcPrice();
+  function calcSubmit(e){
+    e.preventDefault();
+    const n=document.getElementById('userName').value;
+    const c=document.getElementById('userContact').value;
+    if(!n||!c){alert("Будь ласка, вкажіть ім'я та контакт.");return}
+    e.target.innerHTML=`<div style="text-align:center;padding:60px 20px;color:#fff">
+      <svg width="52" height="52" viewBox="0 0 52 52" fill="none" style="margin-bottom:20px"><circle cx="26" cy="26" r="25" stroke="#a8874a" stroke-width="1"/><path d="M16 26l8 8 12-14" stroke="#a8874a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:400;margin-bottom:14px">Заявку надіслано!</div>
+      <p style="font-size:14px;font-weight:300;color:rgba(255,255,255,.42);line-height:1.8">Ми надішлемо детальну пропозицію<br>протягом 24 годин.</p>
+    </div>`
+  }
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})
+  },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const h=a.getAttribute('href');
+      if(h==='#')return;
+      e.preventDefault();
+      const t=document.querySelector(h);
+      if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+</script>
+</body>
+</html>
